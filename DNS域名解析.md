@@ -1,16 +1,25 @@
-DNSPod是国内的DNS服务商，使用起来更方便，因而将域名的DNS服务商改为DNSPod。具体修改方式如下：
+## 设置DNSPod为DNS服务商
 
-1. 登陆GoDaddy，将DNS服务器修改为DNSPod提供的服务器地址:
+DNSPod是国内的DNS服务商，使用起来更方便，因而将域名的DNS服务商改为DNSPod。
 
-   ```
-   f1g1ns1.dnspod.net
-   f1g1ns2.dnspod.net
-   ```
+登陆GoDaddy，将DNS服务器修改为DNSPod提供的服务器地址:
+~~~
+f1g1ns1.dnspod.net
+f1g1ns2.dnspod.net
+~~~
 
-2. 登陆DNSPod，设置一个指向GitHub的A记录
- 
-   ```
-   @   A   192.30.252.153
-   ```
+## 社区主页
 
-3. 在 [gmt-china.github.io](http://gmt-china.github.io) 中新建CNAME文件，其内容为 `gmt-china.org`
+登陆DNSPod，增加A记录使得 `gmt-china.org` 指向 `gmt-china.github.io`
+~~~
+@   A   192.30.252.153
+~~~
+然后在 [gmt-china.github.io](http://gmt-china.github.io) 中新建CNAME文件，其内容为 `gmt-china.org`
+
+## 文档页
+
+增加CNAME记录，使得 `docs.gmt-china.org` 指向 `gmt-china.github.io/GMT_Docs`: 
+~~~
+docs  CNAME  gmt-china.github.io
+~~~
+然后在 `GMT_Docs` 项目的 `gh-pages` 分支中加入CNAME文件，其内容为 `docs.gmt-china.org`
